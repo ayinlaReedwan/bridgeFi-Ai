@@ -8,7 +8,6 @@ Converts images into text using Tesseract OCR.
 from PIL import Image
 import pytesseract
 
-# Change if your installation path differs
 pytesseract.pytesseract.tesseract_cmd = (
     r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 )
