@@ -18,6 +18,7 @@ def ask_gemma(prompt: str):
         "model": MODEL,
         "prompt": prompt,
         "stream": False,
+        "think": False,
         "format": "json"
     }
 
@@ -43,13 +44,14 @@ def ask_raw(prompt: str):
     payload = {
         "model": MODEL,
         "prompt": prompt,
-        "stream": False
+        "stream": False,
+        "think": False
     }
 
     response = requests.post(
         OLLAMA_URL,
         json=payload,
-        timeout=120
+        timeout=600
     )
 
     response.raise_for_status()
